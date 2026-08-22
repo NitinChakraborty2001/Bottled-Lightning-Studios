@@ -1,0 +1,152 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --font-display: var(--font-family-display);
+  --font-sans: var(--font-family-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-surface: var(--surface);
+  --color-surface-deep: var(--surface-deep);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+}
+
+:root {
+  --radius: 0.75rem;
+  --font-family-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-family-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  --background: oklch(0.145 0.004 285.8);
+  --foreground: oklch(0.967 0.001 286.4);
+  --surface: oklch(0.21 0.006 285.9);
+  --surface-deep: oklch(0.121 0.004 285.8);
+  --card: oklch(0.21 0.006 285.9);
+  --card-foreground: oklch(0.967 0.001 286.4);
+  --popover: oklch(0.21 0.006 285.9);
+  --popover-foreground: oklch(0.967 0.001 286.4);
+  --primary: oklch(0.789 0.135 211.5);
+  --primary-foreground: oklch(0.145 0.004 285.8);
+  --secondary: oklch(0.274 0.006 286);
+  --secondary-foreground: oklch(0.967 0.001 286.4);
+  --muted: oklch(0.274 0.006 286);
+  --muted-foreground: oklch(0.705 0.015 286);
+  --accent: oklch(0.789 0.135 211.5);
+  --accent-foreground: oklch(0.145 0.004 285.8);
+  --destructive: oklch(0.637 0.208 25.3);
+  --destructive-foreground: oklch(0.967 0.001 286.4);
+  --border: oklch(0.274 0.006 286 / 55%);
+  --border-strong: oklch(0.37 0.008 286);
+  --input: oklch(0.274 0.006 286);
+  --ring: oklch(0.789 0.135 211.5);
+
+  --glass-surface: linear-gradient(
+    135deg,
+    oklch(0.274 0.006 286 / 0.4) 0%,
+    oklch(0.21 0.006 285.9 / 0.6) 100%
+  );
+  --shadow-glow: 0 0 40px -10px oklch(0.789 0.135 211.5 / 0.45);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-family-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: oklch(0.789 0.135 211.5 / 0.3);
+    color: var(--color-primary);
+  }
+}
+
+@utility glass-panel {
+  background: var(--glass-surface);
+  backdrop-filter: blur(12px);
+}
+
+@utility nav-blur {
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+@utility lightning-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    opacity: 0;
+    animation: reveal-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+
